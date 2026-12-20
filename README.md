@@ -1,16 +1,67 @@
-# React + Vite
+ApplyPilot AI is an intelligent browser extension designed to simplify job and internship applications by automatically detecting, mapping and filling application form fields.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Features
 
-Currently, two official plugins are available:
+- Candidate profile management
+- Persistent local storage
+- Automatic webpage field scanning
+- Rule-based intelligent field mapping
+- Weighted matching algorithm
+- One-click form autofill
+- Existing input value preservation
+- Required and optional field highlighting
+- Application completion tracking
+- Autofill success and failure reporting
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- React.js
+- Vite
+- Tailwind CSS
+- JavaScript (ES6+)
+- Chrome Extension Manifest V3
+- Chrome Storage API
+- Chrome Scripting API
+- DOM Manipulation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation
 
-## Expanding the Oxlint configuration
+1. Clone the repository.
+2. Run `npm install`.
+3. Run `npm run build`.
+4. Open `chrome://extensions/`.
+5. Enable Developer Mode.
+6. Click Load unpacked.
+7. Select the generated `dist` folder.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## How It Works
+
+1. Save your candidate profile.
+2. Open a job or internship application form.
+3. Scan the webpage.
+4. Automatically map fields to your profile.
+5. Click Autofill Form.
+6. Review highlighted fields and complete missing information.
+7. Submit the application manually.
+
+## Current Version
+
+**V1.0.0 — MVP**
+
+## Future Enhancements
+
+- AI-powered field mapping
+- Resume upload and information extraction
+- Automatic resume attachment
+- Automatic job application form detection
+- Intelligent autofill notifications
+- AI-generated application answers
+- Job application tracking
+
+## Privacy
+
+Candidate profile information is stored locally in the browser. The extension does not automatically submit applications.
+
+## Limitations
+
+The current version supports standard HTML form controls. Custom dropdowns, iframes, Shadow DOM and file uploads require further development.
