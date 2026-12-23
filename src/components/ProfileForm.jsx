@@ -1,8 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import InputField from "./InputField";
 import { saveProfile, getProfile, deleteProfile } from "../utils/storage";
+import {
+    fillCandidateProfile,
+    getBlockedFields
+} from "../utils/resume/autofill/fillCandidateProfile.js";
 
-function ProfileForm() {
+function ProfileForm({ profileFillRequest }) {
 
     const [profile, setProfile] = useState({
         firstName: "",
@@ -14,6 +18,10 @@ function ProfileForm() {
 
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
+
+    const [fillMessage, setFillMessage] = useState("");
+    const lastProcessedRequest = useRef(null);
+    const [isProfileLoaded, setIsProfileLoaded] = useState(false);
 
     useEffect(() => {
 
@@ -122,12 +130,66 @@ function ProfileForm() {
         }
     };
 
+    useEffect(() => {
+
+        if (!profileFillRequest || !isProfileLoaded) {
+            return;
+        }
+
+        if (
+            lastProcessedRequest.current ===
+            profileFillRequest.id
+        ) {
+            return;
+        }
+
+        const blockedFields = getBlockedFields(
+            profileFillRequest.metadata
+        );
+
+        const result = fillCandidateProfile(
+            profile,
+            profileFillRequest.candidateProfile,
+            blockedFields
+        );
+
+        lastProcessedRequest.current =
+            profileFillRequest.id;
+
+        setProfile(result.profile);
+
+        setFillMessage(
+            `${result.filledFields.length} fields populated. ` +
+            `${result.skippedFields.length} fields skipped.`
+        );
+
+    }, [profileFillRequest, profile, isProfileLoaded]);
+
     return (
         <form onSubmit={handleSubmit} className="p-4">
 
             <h2 className="text-xl font-bold mb-4">
                 Personal Information
             </h2>
+
+            {fillMessage && (
+
+                <div className="
+        mb-4 rounded-lg
+        border border-green-300
+        bg-green-50 p-3
+        text-sm text-green-700
+    ">
+
+                    {fillMessage}
+
+                    <p className="mt-1 text-xs">
+                        Review your information before saving.
+                    </p>
+
+                </div>
+
+            )}
 
             <InputField
                 label="First Name"
